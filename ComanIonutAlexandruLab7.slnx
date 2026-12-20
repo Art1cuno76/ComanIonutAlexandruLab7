@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../ShoppingListAPI/ShoppingListAPI.csproj" Id="257a85ac-5a51-49d5-b85b-69757d6bb01c" />
+  <Project Path="ShoppingListAPI/ShoppingListAPI.csproj" Id="257a85ac-5a51-49d5-b85b-69757d6bb01c" />
   <Project Path="ComanIonutAlexandruLab7.csproj" />
 </Solution>

@@ -3,7 +3,7 @@
     "Name": "Laborator8",
     "Projects": [
       {
-        "Path": "..\\ShoppingListAPI\\ShoppingListAPI.csproj",
+        "Path": "ShoppingListAPI\\ShoppingListAPI.csproj",
         "Action": "Start",
         "DebugTarget": "http"
       },
