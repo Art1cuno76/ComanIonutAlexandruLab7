@@ -1,5 +1,4 @@
 using System.Globalization;
-using SQLite;
 using ComanIonutAlexandruLab7.Data;
 using ComanIonutAlexandruLab7.Models;
 
@@ -7,12 +6,12 @@ namespace ComanIonutAlexandruLab7;
 
 public partial class ListPage : ContentPage, IQueryAttributable
 {
-    private readonly ShoppingListDatabase database;
+    private readonly IShopListService service;
 
-    public ListPage(ShoppingListDatabase database)
+    public ListPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
 
     public void ApplyQueryAttributes(
@@ -45,7 +44,6 @@ public partial class ListPage : ContentPage, IQueryAttributable
             return;
         }
 
-        // Acceptăm atât virgula, cât și punctul ca separator zecimal.
         string budgetText = (budgetEntry.Text ?? string.Empty)
             .Trim()
             .Replace(',', '.');
@@ -73,16 +71,14 @@ public partial class ListPage : ContentPage, IQueryAttributable
 
         try
         {
-            await database.SaveShopListAsync(shopList);
-
+            await service.SaveShopListAsync(shopList);
             await Shell.Current.GoToAsync("..");
         }
-        catch (SQLiteException ex)
-            when (ex.Result == SQLite3.Result.Constraint)
+        catch (HttpRequestException ex)
         {
             await DisplayAlertAsync(
                 "Eroare",
-                "Există deja o listă cu această descriere.",
+                $"Lista nu a putut fi salvată: {ex.Message}",
                 "OK");
         }
     }
@@ -106,7 +102,19 @@ public partial class ListPage : ContentPage, IQueryAttributable
                 return;
             }
 
-            await database.DeleteShopListAsync(shopList);
+            try
+            {
+                await service.DeleteShopListAsync(shopList);
+            }
+            catch (HttpRequestException ex)
+            {
+                await DisplayAlertAsync(
+                    "Eroare",
+                    $"Lista nu a putut fi ștearsă: {ex.Message}",
+                    "OK");
+
+                return;
+            }
         }
 
         await Shell.Current.GoToAsync("..");

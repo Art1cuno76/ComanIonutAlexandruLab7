@@ -22,38 +22,44 @@
             Placeholder="Search shopping lists"
             TextChanged="OnSearchTextChanged" />
 
-        <CollectionView
-            x:Name="collectionView"
+        <RefreshView
+            x:Name="refreshView"
             Grid.Row="1"
-            SelectionMode="Single"
-            SelectionChanged="OnSelectionChanged">
+            Refreshing="OnRefreshing">
 
-            <CollectionView.EmptyView>
-                <Label
-                    Text="No shopping lists found."
-                    HorizontalOptions="Center" />
-            </CollectionView.EmptyView>
+            <CollectionView
+                x:Name="collectionView"
+                SelectionMode="Single"
+                SelectionChanged="OnSelectionChanged">
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:ShopList">
-                    <VerticalStackLayout Padding="0,8">
-                        <Label
-                            Text="{Binding Description}"
-                            FontSize="18" />
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No shopping lists found."
+                        HorizontalOptions="Center" />
+                </CollectionView.EmptyView>
 
-                        <Label
-                            Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
-                            FontSize="13"
-                            TextColor="Gray" />
-                        <Label
-                            Text="{Binding Budget, StringFormat='{0:N2} lei'}"
-                            FontSize="14"
-                            FontAttributes="Bold" />                
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShopList">
+                        <VerticalStackLayout Padding="0,8">
+                            <Label
+                                Text="{Binding Description}"
+                                FontSize="18" />
 
-        </CollectionView>
+                            <Label
+                                Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
+                                FontSize="13"
+                                TextColor="Gray" />
+
+                            <Label
+                                Text="{Binding Budget, StringFormat='{0:N2} lei'}"
+                                FontSize="14"
+                                FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
     </Grid>
 
 </ContentPage>

@@ -1,20 +1,9 @@
-﻿using System.IO;
-using Microsoft.Maui.Storage;
-using SQLite;
-
-namespace ComanIonutAlexandruLab7.Data;
+﻿namespace ComanIonutAlexandruLab7.Data;
 
 public static class Constants
 {
-    public const string DatabaseFilename = "ShoppingList.db3";
-
-    public const SQLiteOpenFlags Flags =
-        SQLiteOpenFlags.ReadWrite |
-        SQLiteOpenFlags.Create |
-        SQLiteOpenFlags.SharedCache;
-
-    public static string DatabasePath =>
-        Path.Combine(
-            FileSystem.AppDataDirectory,
-            DatabaseFilename);
+    public static string BaseAddress =
+        DeviceInfo.Platform == DevicePlatform.Android
+            ? "http://10.0.2.2:5276/"
+            : "http://localhost:5276/";
 }

@@ -5,15 +5,12 @@ namespace ComanIonutAlexandruLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-    private readonly ShoppingListDatabase database;
+    private readonly IShopListService service;
 
-    // Împiedică o căutare mai veche să înlocuiască rezultatele celei noi.
-    private int searchVersion;
-
-    public ListEntryPage(ShoppingListDatabase database)
+    public ListEntryPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
 
     protected override async void OnAppearing()
@@ -25,14 +22,28 @@ public partial class ListEntryPage : ContentPage
 
     private async Task LoadShopListsAsync(string? text)
     {
-        int currentVersion = ++searchVersion;
-
-        var lists = await database.SearchShopListsAsync(
-            text ?? string.Empty);
-
-        if (currentVersion == searchVersion)
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
-            collectionView.ItemsSource = lists;
+            await DisplayAlertAsync(
+                "Fără conexiune",
+                "Verificați conexiunea la internet.",
+                "OK");
+
+            return;
+        }
+
+        try
+        {
+            collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
+                ? await service.GetShopListsAsync()
+                : await service.SearchShopListsAsync(text.Trim());
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlertAsync(
+                "Eroare",
+                $"Listele nu au putut fi încărcate: {ex.Message}",
+                "OK");
         }
     }
 
@@ -72,5 +83,16 @@ public partial class ListEntryPage : ContentPage
             {
                 ["ShopList"] = shopList
             });
+    }
+    private async void OnRefreshing(object? sender, EventArgs e)
+    {
+        try
+        {
+            await LoadShopListsAsync(searchBar.Text);
+        }
+        finally
+        {
+            refreshView.IsRefreshing = false;
+        }
     }
 }

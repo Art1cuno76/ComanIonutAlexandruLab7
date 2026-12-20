@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "Laborator8",
+    "Projects": [
+      {
+        "Path": "..\\ShoppingListAPI\\ShoppingListAPI.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "ComanIonutAlexandruLab7.csproj",
+        "Action": "Start",
+        "DebugTarget": "Windows Machine"
+      }
+    ]
+  }
+]
